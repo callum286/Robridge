@@ -1032,3 +1032,176 @@ footer {
     animation-duration: .01ms !important;
   }
 }
+
+
+/* ==========================================
+   HOMEPAGE — EDITORIAL WHITE HERO
+   The rest of the site retains its navy palette.
+========================================== */
+
+body:has(.hero) .nav {
+  position: absolute;
+  color: #111820;
+}
+
+body:has(.hero) .menu-toggle {
+  color: #111820;
+}
+
+.hero {
+  min-height: 760px;
+  height: 100svh;
+  padding: 120px 9vw 82px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .85fr);
+  align-items: center;
+  gap: 7vw;
+  background: #F3F2EE;
+  color: #111820;
+}
+
+.hero-content {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.hero .eyebrow {
+  color: #A32127;
+  margin-bottom: 27px;
+}
+
+.hero h1 {
+  color: #111820;
+  font-size: clamp(76px, 9.5vw, 142px);
+  line-height: .82;
+  letter-spacing: -.075em;
+}
+
+.hero h1 em {
+  color: #111820;
+}
+
+.hero-copy {
+  color: #555A5D;
+  max-width: 390px;
+  margin: 34px 0 28px;
+}
+
+.hero .button-light {
+  background: #111820;
+  color: #F3F2EE;
+}
+
+.hero .button-light:hover {
+  background: #A32127;
+  color: #fff;
+}
+
+.hero .text-link {
+  color: #111820;
+  border-bottom-color: #A32127;
+}
+
+.hero-image-wrap {
+  width: min(100%, 450px);
+  aspect-ratio: 1 / 1;
+  justify-self: end;
+  margin: 0;
+  position: relative;
+  background: #D8D7D2;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.08);
+}
+
+.hero-image-wrap figcaption {
+  position: absolute;
+  left: 0;
+  bottom: -29px;
+  color: #65696A;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+.hero .scroll-hint {
+  color: #555A5D;
+}
+
+.hero .scroll-hint span {
+  color: #A32127;
+}
+
+@media (max-width: 850px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding: 125px 7vw 88px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 45px;
+  }
+
+  .hero-content {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 650px;
+  }
+
+  .hero h1 {
+    font-size: clamp(70px, 13vw, 108px);
+  }
+
+  .hero-image-wrap {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    width: min(74vw, 360px);
+  }
+
+  .hero-copy {
+    margin-top: 27px;
+    font-size: 12px;
+  }
+
+  .hero .scroll-hint {
+    bottom: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 112px;
+    padding-bottom: 82px;
+    gap: 42px;
+  }
+
+  .hero h1 {
+    font-size: clamp(65px, 15vw, 88px);
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-image-wrap {
+    width: min(78vw, 320px);
+  }
+
+  .hero-image-wrap figcaption {
+    font-size: 7px;
+  }
+
+  .hero .scroll-hint {
+    right: 7vw;
+    font-size: 7px;
+  }
+}
