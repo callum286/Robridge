@@ -728,3 +728,45 @@ body:has(.article-hero) .menu-toggle {
   height: 100%;
   object-fit: contain;
 }
+
+
+/* Homepage: correspondence should feel like a quiet colophon, not a sales section. */
+body:has(.hero) #contact {
+  display: block;
+  text-align: left;
+  padding: 38px clamp(25px, 9vw, 140px);
+  border-top: 1px solid rgba(241,238,231,.12);
+  background: #101923;
+}
+body:has(.hero) #contact .contact-inner {
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+body:has(.hero) #contact .section-label {
+  padding: 0;
+  color: #AAA9A3;
+}
+body:has(.hero) #contact .button {
+  margin: 0;
+}
+body:has(.hero) footer .footer-link {
+  color: #AAA9A3;
+  transition: color .2s ease;
+}
+body:has(.hero) footer .footer-link:hover {
+  color: #F1EEE7;
+}
+@media (max-width: 560px) {
+  body:has(.hero) #contact {
+    padding: 30px 7vw;
+  }
+  body:has(.hero) #contact .contact-inner {
+    gap: 18px;
+  }
+  body:has(.hero) footer .footer-link {
+    margin-top: 2px;
+  }
+}
