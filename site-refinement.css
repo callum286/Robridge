@@ -1,0 +1,691 @@
+/* ROBRIDGE — SHARED EDITORIAL DESIGN SYSTEM
+   A restrained refinement of the existing navy, stone and red identity.
+   Layout, content and page functionality remain unchanged.
+*/
+
+:root {
+  --editorial-paper: #F3F2EE;
+  --editorial-ink: #111820;
+  --editorial-muted: #AAA9A3;
+  --editorial-red: #A32127;
+  --editorial-line: rgba(241,238,231,.14);
+  --editorial-display: "Bodoni Moda", Didot, "Times New Roman", serif;
+  --editorial-body: "Manrope", Arial, sans-serif;
+}
+
+html { scroll-padding-top: 88px; }
+
+body {
+  font-family: var(--editorial-body);
+  letter-spacing: 0;
+}
+
+h1, h2, h3,
+.shop-intro h1, .product-details h1,
+.article-hero h1, .article-content h2,
+.project-body h3, .journal-info h3 {
+  font-family: var(--editorial-display);
+  font-weight: 400;
+}
+
+.nav {
+  min-height: 76px;
+  padding-left: clamp(24px, 5vw, 76px);
+  padding-right: clamp(24px, 5vw, 76px);
+}
+
+.brand {
+  letter-spacing: .22em;
+  font-size: 11px;
+}
+
+.brand-mark {
+  width: 16px;
+  height: 16px;
+  border-width: 1px;
+}
+
+.menu-toggle {
+  width: 42px;
+  height: 42px;
+}
+
+.menu-overlay {
+  background: #0B121A;
+}
+
+.menu-links a {
+  letter-spacing: -.045em;
+}
+
+.section {
+  padding: clamp(88px, 9vw, 142px) clamp(25px, 9vw, 140px);
+}
+
+.section-label,
+.apparel-label,
+.eyebrow,
+.article-date,
+.shop-kicker,
+.project-meta {
+  font-family: var(--editorial-body);
+  font-size: 9px;
+  letter-spacing: .2em;
+  line-height: 1.6;
+}
+
+.section-label,
+.apparel-label {
+  color: #B7B2A8;
+}
+
+h2 {
+  line-height: .94;
+  letter-spacing: -.055em;
+}
+
+.section-head {
+  align-items: flex-end;
+  gap: clamp(28px, 6vw, 90px);
+  margin-bottom: clamp(38px, 5vw, 68px);
+}
+
+.section-head > p,
+.athletes-copy p,
+.lead,
+.project-body p,
+.article-content p {
+  line-height: 1.9;
+}
+
+/* Homepage apparel panel: more deliberate, still unmistakably Robridge */
+.apparel {
+  grid-template-columns: minmax(150px, .75fr) minmax(0, 2fr);
+  gap: clamp(40px, 7vw, 110px);
+  background: #18232E;
+  padding-top: clamp(105px, 11vw, 165px);
+  padding-bottom: clamp(105px, 11vw, 165px);
+}
+
+.apparel-label {
+  align-self: start;
+  position: relative;
+  padding-top: 13px;
+}
+
+.apparel-label::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  background: var(--editorial-red);
+  margin-bottom: 19px;
+}
+
+.apparel-content { max-width: 760px; }
+
+.apparel-content h2 {
+  font-size: clamp(54px, 7vw, 100px);
+  line-height: .93;
+  margin-bottom: 30px;
+}
+
+.apparel-content p {
+  max-width: 470px;
+  color: #C9C4BA;
+  font-size: 13px;
+  line-height: 1.95;
+  margin-bottom: 34px;
+}
+
+.apparel-button {
+  padding: 16px 20px;
+  letter-spacing: .15em;
+  gap: 30px;
+}
+
+/* Homepage section rhythm */
+.athletes-grid {
+  gap: clamp(38px, 7vw, 105px);
+  margin-top: 55px;
+}
+
+.athletes-grid h2 {
+  font-size: clamp(48px, 6vw, 84px);
+}
+
+.journal-list {
+  border-top-color: rgba(163,33,39,.8);
+}
+
+.journal-row {
+  min-height: 124px;
+  padding: 25px clamp(18px, 2.5vw, 34px);
+  grid-template-columns: 44px minmax(0,1fr) 28px;
+  gap: clamp(14px, 2.2vw, 28px);
+  background: #18232E;
+}
+
+.journal-row:hover {
+  padding-left: clamp(24px, 3vw, 42px);
+  background: #202D39;
+}
+
+.journal-info h3 {
+  font-size: clamp(25px, 3vw, 39px);
+  line-height: 1.08;
+}
+
+.intro {
+  gap: clamp(40px, 7vw, 105px);
+}
+
+.lead {
+  max-width: 720px;
+  font-size: 14px;
+}
+
+.project-grid { gap: 18px; }
+
+.project-card {
+  background: #18232E;
+  border-color: rgba(241,238,231,.09);
+}
+
+.project-body { padding: 28px; }
+
+.project-body h3 {
+  font-size: 36px;
+  line-height: 1.02;
+}
+
+/* Shared inner-page header — same typography and palette as homepage */
+body:has(.article-page) .nav,
+body:has(.article-hero) .nav {
+  background: rgba(16,25,35,.96);
+  color: #F1EEE7;
+}
+
+body:has(.article-hero) .menu-toggle {
+  color: #F1EEE7;
+}
+
+.article-hero {
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+  padding: clamp(155px, 16vw, 215px) clamp(25px, 9vw, 140px) clamp(72px, 8vw, 112px);
+  border-bottom: 1px solid rgba(17,24,32,.12);
+  position: relative;
+}
+
+.article-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: clamp(25px, 9vw, 140px);
+  width: 52px;
+  height: 2px;
+  background: var(--editorial-red);
+}
+
+.article-hero-inner {
+  max-width: 1160px;
+}
+
+.article-hero .article-date,
+.article-hero .section-label {
+  color: var(--editorial-red);
+  margin-bottom: 27px;
+}
+
+.article-hero h1 {
+  color: var(--editorial-ink);
+  max-width: 1050px;
+  font-size: clamp(58px, 8.2vw, 116px);
+  line-height: .91;
+  letter-spacing: -.065em;
+}
+
+.article-hero p:not(.article-date) {
+  color: #62666A;
+  max-width: 430px;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 28px;
+}
+
+.article-back {
+  color: var(--editorial-ink);
+  margin-top: 38px;
+  border-bottom-color: var(--editorial-red);
+}
+
+.article-content {
+  max-width: 900px;
+  padding: clamp(70px, 8vw, 115px) 30px clamp(90px, 10vw, 145px);
+}
+
+.article-content .article-intro {
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.42;
+  color: #F1EEE7;
+  margin-bottom: 58px;
+}
+
+.article-content h2 {
+  font-size: clamp(36px, 4.5vw, 55px);
+  line-height: 1;
+  letter-spacing: -.045em;
+  margin: 72px 0 22px;
+}
+
+.article-content p {
+  color: #C9C4BA;
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.article-placeholder {
+  background: #18232E;
+  border-left: 1px solid var(--editorial-red);
+  padding: clamp(22px, 3.5vw, 38px);
+  margin: 25px 0 36px;
+}
+
+.article-placeholder h2:first-child { margin-top: 8px; }
+
+.athlete-apply {
+  margin: 65px 0 25px;
+  padding: clamp(30px, 5vw, 58px);
+  background: #18232E;
+  border-top: 1px solid rgba(163,33,39,.75);
+}
+
+.athlete-apply h2 {
+  font-size: clamp(42px, 6vw, 76px);
+  margin: 25px 0;
+}
+
+/* Shop and product pages */
+.shop-page {
+  background: #101923;
+  color: #F1EEE7;
+}
+
+.shop-nav {
+  background: #101923;
+  color: #F1EEE7;
+  border-bottom: 1px solid rgba(241,238,231,.08);
+}
+
+.shop-intro {
+  padding: clamp(155px, 16vw, 210px) clamp(25px, 9vw, 140px) clamp(72px, 8vw, 110px);
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+  border-bottom: 1px solid rgba(17,24,32,.12);
+}
+
+.shop-kicker {
+  color: var(--editorial-red);
+  margin-bottom: 26px;
+}
+
+.shop-intro h1 {
+  font-size: clamp(62px, 8.5vw, 116px);
+  line-height: .91;
+  letter-spacing: -.065em;
+  font-weight: 400;
+}
+
+.shop-intro h1 em,
+.product-details h1 em {
+  font-family: var(--editorial-display);
+  font-style: italic;
+}
+
+.shop-intro-copy {
+  color: #62666A;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 430px;
+  margin-top: 30px;
+}
+
+.collection-bar {
+  padding: 22px clamp(25px, 5vw, 76px);
+  color: #F1EEE7;
+  border-bottom: 1px solid rgba(241,238,231,.12);
+  letter-spacing: .16em;
+}
+
+.collection-count { color: #D28B8D; }
+
+.product-grid {
+  background: #101923;
+  gap: 1px;
+  border-bottom: 1px solid rgba(241,238,231,.12);
+}
+
+.shop-product {
+  background: #101923;
+  padding: clamp(16px, 2.5vw, 34px);
+}
+
+.product-visual,
+.gallery-main,
+.gallery-secondary > div {
+  background: #E8E6E0;
+}
+
+.product-info { padding-top: 23px; }
+
+.product-info h2 {
+  font-family: var(--editorial-display);
+  font-size: 25px;
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.product-info p,
+.product-price { color: #C9C4BA; }
+
+.shop-note {
+  padding: clamp(65px, 8vw, 105px) clamp(25px, 9vw, 140px);
+}
+
+.shop-note p {
+  font-family: var(--editorial-display);
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.2;
+  color: #F1EEE7;
+}
+
+.product-layout {
+  padding: 130px clamp(25px, 5vw, 76px) 110px;
+  gap: clamp(38px, 7vw, 100px);
+}
+
+.product-details {
+  color: #F1EEE7;
+}
+
+.product-details h1 {
+  font-size: clamp(48px, 5.5vw, 76px);
+  line-height: .98;
+  letter-spacing: -.055em;
+  text-transform: none;
+}
+
+.detail-description,
+.product-accordions details p {
+  color: #C9C4BA;
+  line-height: 1.9;
+}
+
+.variant-option { font-family: var(--editorial-body); }
+
+.variant-option.selected { border-color: #F1EEE7; }
+
+.add-to-bag { background: #F1EEE7; color: #101923; }
+.add-to-bag:hover { background: var(--editorial-red); color: white; }
+
+.shop-footer {
+  background: #0B121A;
+  color: #AAA9A3;
+  border-top: 1px solid #303B46;
+  padding: 30px clamp(25px, 5vw, 76px);
+}
+
+.shop-footer a { color: #F1EEE7; }
+
+/* Navigation and layout on narrow screens */
+@media (max-width: 850px) {
+  .nav {
+    height: 68px;
+    min-height: 68px;
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+
+  .section {
+    padding: 82px 7vw;
+  }
+
+  .apparel {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 88px;
+    padding-bottom: 92px;
+  }
+
+  .apparel-label::before { margin-bottom: 14px; }
+
+  .apparel-content h2 {
+    font-size: clamp(48px, 9vw, 72px);
+    margin-bottom: 25px;
+  }
+
+  .apparel-content p { margin-bottom: 28px; }
+
+  .athletes-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 38px;
+  }
+
+  .athletes-grid h2 {
+    font-size: clamp(44px, 8vw, 68px);
+    margin-bottom: 0;
+  }
+
+  .section-head { margin-bottom: 38px; }
+
+  .intro { gap: 28px; }
+
+  .project-grid { gap: 14px; }
+
+  .article-hero {
+    padding: 135px 7vw 68px;
+  }
+
+  .article-hero::after { left: 7vw; }
+
+  .article-content {
+    padding: 65px 7vw 90px;
+  }
+
+  .article-content h2 { margin-top: 55px; }
+
+  .shop-intro { padding: 135px 7vw 68px; }
+
+  .product-layout {
+    padding: 100px 0 75px;
+    gap: 34px;
+  }
+
+  .product-details { padding: 0 7vw; }
+
+  .shop-note { padding: 58px 7vw 72px; }
+}
+
+@media (max-width: 560px) {
+  html { scroll-padding-top: 72px; }
+
+  .brand { font-size: 10px; gap: 10px; }
+
+  .hero {
+    min-height: 0;
+    padding: 116px 7vw 86px;
+    gap: 38px;
+  }
+
+  .hero-content { max-width: 100%; }
+
+  .hero .eyebrow { margin-bottom: 20px; }
+
+  .hero h1 {
+    font-size: clamp(58px, 14vw, 78px);
+    line-height: .88;
+  }
+
+  .hero-copy {
+    max-width: 330px;
+    margin: 24px 0 24px;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .hero-actions {
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hero-image-wrap { width: min(76vw, 300px); }
+
+  .hero-image-wrap figcaption { bottom: -25px; }
+
+  .hero .scroll-hint { bottom: 24px; }
+
+  .section { padding: 72px 7vw; }
+
+  .section-label,
+  .apparel-label { font-size: 8px; }
+
+  .apparel {
+    padding-top: 78px;
+    padding-bottom: 82px;
+    gap: 28px;
+  }
+
+  .apparel-content h2 {
+    font-size: clamp(43px, 10vw, 58px);
+    line-height: .96;
+    margin-bottom: 22px;
+  }
+
+  .apparel-content p {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .apparel-button { padding: 15px 17px; }
+
+  .athletes-grid h2,
+  .section-head h2 {
+    font-size: clamp(40px, 9vw, 56px);
+    line-height: .98;
+  }
+
+  .section-head > p {
+    font-size: 12px;
+    margin-top: 18px;
+  }
+
+  .journal-row {
+    min-height: 100px;
+    grid-template-columns: 24px minmax(0,1fr) 20px;
+    gap: 12px;
+    padding: 20px 8px;
+  }
+
+  .journal-info h3 { font-size: 22px; }
+
+  .journal-row:hover { padding-left: 12px; }
+
+  .intro { gap: 25px; }
+
+  .lead { font-size: 13px; }
+
+  .project-grid { grid-template-columns: 1fr; }
+
+  .project-card { min-height: 0; }
+
+  .project-image { height: 220px; }
+
+  .project-body { padding: 24px; }
+
+  .article-hero { padding: 118px 7vw 55px; }
+
+  .article-hero h1 {
+    font-size: clamp(46px, 11vw, 66px);
+    line-height: .96;
+  }
+
+  .article-hero .article-date,
+  .article-hero .section-label { margin-bottom: 20px; }
+
+  .article-content { padding: 48px 7vw 75px; }
+
+  .article-content .article-intro {
+    font-size: 24px;
+    line-height: 1.45;
+    margin-bottom: 42px;
+  }
+
+  .article-content h2 {
+    font-size: 36px;
+    margin: 48px 0 18px;
+  }
+
+  .article-content p { font-size: 12px; }
+
+  .article-placeholder {
+    padding: 21px;
+    margin: 20px 0 28px;
+  }
+
+  .athlete-apply { padding: 25px 22px; }
+
+  .athlete-apply h2 { font-size: 43px; }
+
+  .shop-intro { padding: 118px 7vw 55px; }
+
+  .shop-intro h1 {
+    font-size: clamp(52px, 12vw, 72px);
+    line-height: .95;
+  }
+
+  .collection-bar {
+    padding: 17px 7vw;
+    font-size: 8px;
+  }
+
+  .collection-bar > div { gap: 16px; }
+
+  .shop-product { padding: 12px 12px 24px; }
+
+  .product-visual {
+    height: 92vw;
+    max-height: 470px;
+  }
+
+  .product-info h2 { font-size: 22px; }
+
+  .shop-note { padding: 48px 7vw 60px; }
+
+  .product-layout { padding-top: 85px; }
+
+  .gallery-main { min-height: 0; }
+
+  .product-details h1 { font-size: clamp(42px, 10vw, 58px); }
+
+  .back-to-shop { margin-bottom: 36px; }
+
+  .bag-panel { padding: 24px; }
+
+  .shop-footer {
+    padding: 24px 7vw;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  footer {
+    padding: 25px 7vw;
+    gap: 13px;
+  }
+
+  .menu-inner { width: 84%; }
+
+  .menu-links a { font-size: 32px; }
+}
