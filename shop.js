@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     heading.textContent = product.name;
 
     const description = document.createElement("p");
-    description.textContent = "Blue & Orange Mirror";
+    description.textContent = "Blau & Capvespre Mirror";
 
     const price = document.createElement("span");
     price.className = "product-price";
@@ -180,8 +180,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (selectedColourText) {
       selectedColourText.textContent =
         colour === "orange"
-          ? "BLACK / ORANGE MIRROR"
-          : "BLACK / BLUE MIRROR";
+          ? "BLACK / CAPVESPRE MIRROR — CATEGORY 2"
+          : "BLACK / BLAU MIRROR — CATEGORY 3";
     }
 
     if (productVisual) {
