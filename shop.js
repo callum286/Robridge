@@ -130,8 +130,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const selectedColourText =
     document.querySelector("[data-selected-colour]");
 
-  const productVisual =
-    document.querySelector("[data-product-visual]");
+  const productGallery =
+    document.querySelector("[data-product-gallery]");
 
   const priceElement =
     document.querySelector(".detail-price");
@@ -154,7 +154,46 @@ document.addEventListener("DOMContentLoaded", async () => {
     titleElement.textContent = product.name + ".";
   }
 
-  const gallery = document.querySelector(".gallery-secondary");
+  function renderGallery(colour) {
+    if (!productGallery || !Array.isArray(product.images)) return;
+
+    const images = product.images.filter(
+      src => typeof src === "string" && src.trim()
+    );
+
+    const selectedIndex = colour === "orange" ? 1 : 0;
+    const orderedImages = [
+      images[selectedIndex],
+      ...images.filter((_, index) => index !== selectedIndex)
+    ].filter(Boolean);
+
+    productGallery.replaceChildren();
+
+    orderedImages.forEach((src, index) => {
+      const figure = document.createElement("figure");
+      figure.className = index === 0
+        ? "gallery-image gallery-image-featured"
+        : "gallery-image";
+
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = product.name + (
+        index === 0
+          ? " " + colour + " lens product photograph"
+          : " product photograph " + (index + 1)
+      );
+      img.loading = index === 0 ? "eager" : "lazy";
+      img.decoding = "async";
+
+      img.addEventListener("error", () => {
+        figure.remove();
+        console.warn("Robridge gallery image could not be loaded:", src);
+      }, { once: true });
+
+      figure.append(img);
+      productGallery.append(figure);
+    });
+  }
 
   function updateColour(colour) {
     const variant = getVariant(colour);
@@ -184,25 +223,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           : "BLACK / BLAU MIRROR — CATEGORY 3";
     }
 
-    if (productVisual) {
-      productVisual.classList.toggle(
-        "visual-orange",
-        colour === "orange"
-      );
-
-      productVisual.classList.toggle(
-        "visual-blue",
-        colour === "blue"
-      );
-
-      const imageIndex = colour === "orange" ? 1 : 0;
-
-      addImage(
-        productVisual,
-        product.images?.[imageIndex] || product.images?.[0],
-        product.name + " " + colour + " lenses"
-      );
-    }
+    renderGallery(colour);
 
     let stockNote = document.querySelector("[data-stock-note]");
 
@@ -267,9 +288,4 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   updateColour(selectedColour);
 
-  if (gallery && product.images?.[1]) {
-    const detail = document.createElement("div");
-    addImage(detail, product.images[1], "Robridge sunglasses detail");
-    gallery.replaceChildren(detail);
-  }
 });
