@@ -139,19 +139,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   const descriptionElement =
     document.querySelector(".detail-description");
 
-  const titleElement =
-    document.querySelector(".product-details h1");
-
   if (priceElement) {
     priceElement.textContent = money(product.price);
   }
 
   if (descriptionElement) {
     descriptionElement.textContent = product.description;
-  }
-
-  if (titleElement) {
-    titleElement.textContent = product.name + ".";
   }
 
   function renderGallery(colour) {
@@ -242,7 +235,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (stockNote) {
       stockNote.textContent = available
-        ? variant.stock + " available"
+        ? "Available to order"
         : "Currently sold out";
     }
 
